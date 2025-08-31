@@ -1,0 +1,1 @@
+Create a OData V4 service binding (UI) for ZUI_PR_SRV in ADT and activate.

@@ -1,0 +1,16 @@
+# OS / Editor files
+.DS_Store
+Thumbs.db
+*.log
+
+# Temp / swap files
+*.tmp
+*.swp
+
+# Eclipse / ADT metadata
+.settings/
+.project
+.classpath
+
+# Archives
+*.zip

@@ -1,0 +1,5 @@
+@EndUserText.label: 'UI Service - PR'
+define service ZUI_PR_SRV {
+  expose ZC_PR_HDR as PRHeaders;
+  expose ZC_PR_ITEM as PRItems;
+}

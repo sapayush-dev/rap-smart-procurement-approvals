@@ -1,0 +1,40 @@
+managed implementation in class zbp_i_pr_hdr unique;
+strict;
+
+define behavior for ZI_PR_HDR alias Header
+persistent table zt_pr_hdr
+lock master
+authorization master ( instance )
+etag master LastChangedAt
+{
+  create;
+  update;
+  delete;
+
+  field ( mandatory ) CurrencyCode;
+
+  draft action Submit;
+  action Approve result [1] $self;
+  action Reject  result [1] $self;
+
+  association _Items { create; }
+
+  determination calculate_total on modify;
+  validation check_limits on save;
+
+  mapping for zt_pr_hdr
+    { PrUUID = uuid; TotalAmount = total_amt; }
+}
+
+define behavior for ZI_PR_ITEM alias Item
+persistent table zt_pr_item
+lock dependent by _Header
+{
+  create;
+  update;
+  delete;
+
+  association _Header;
+
+  determination calc_line_total on modify;
+}

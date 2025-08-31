@@ -1,0 +1,17 @@
+using ZC_PR_HDR;
+
+@Metadata.allowExtensions: true
+annotate view ZC_PR_HDR with
+{
+  @UI: {
+    headerInfo: { typeName: 'PR', typeNamePlural: 'PRs', title: {value: 'PrUUID'} },
+    selectionFields: [ CreatedBy, Status ],
+    lineItem: [
+      { value: PrUUID, importance: #High },
+      { value: CreatedBy },
+      { value: CreatedAt },
+      { value: TotalAmount },
+      { value: Status }
+    ]
+  }
+}
